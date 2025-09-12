@@ -1,0 +1,122 @@
+<!-- /workspace/index.html -->
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0f766e" />
+    <meta name="description" content="ReliefConnect — India disaster updates, resources, and preparedness." />
+    <title>ReliefConnect</title>
+
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://unpkg.com" crossorigin />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous" />
+
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="#">
+          <img src="/assets/logo.svg" alt="ReliefConnect" width="28" height="28" />
+          <span>ReliefConnect</span>
+        </a>
+        <nav class="nav">
+          <a href="#incidents">Disasters</a>
+          <a href="#map">Map</a>
+          <a href="#resources">Resources</a>
+          <a href="#prepare">Prepare</a>
+        </nav>
+        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">🌓</button>
+      </div>
+    </header>
+
+    <main id="content">
+      <section class="hero">
+        <div class="container hero-inner">
+          <div class="hero-text">
+            <h1>Stay informed. Stay prepared.</h1>
+            <p>Live updates on disasters across India with trusted sources, a national map, helplines, and preparedness tips.</p>
+            <div class="filters">
+              <input id="search" type="search" placeholder="Search by state, district, or keyword" aria-label="Search disasters" />
+              <select id="filter-type" aria-label="Filter by type">
+                <option value="">All types</option>
+              </select>
+              <select id="filter-state" aria-label="Filter by state">
+                <option value="">All states</option>
+              </select>
+              <select id="filter-severity" aria-label="Filter by severity">
+                <option value="">All severities</option>
+                <option>Low</option>
+                <option>Moderate</option>
+                <option>High</option>
+                <option>Severe</option>
+              </select>
+            </div>
+            <div class="stats" role="status" aria-live="polite">
+              <div class="stat"><span id="stat-active" class="stat-number">0</span><span class="stat-label">Active</span></div>
+              <div class="stat"><span id="stat-monitoring" class="stat-number">0</span><span class="stat-label">Monitoring</span></div>
+              <div class="stat"><span id="stat-resolved" class="stat-number">0</span><span class="stat-label">Resolved (30d)</span></div>
+            </div>
+          </div>
+          <div class="hero-map">
+            <div id="map" aria-label="India disaster map"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="incidents" class="section">
+        <div class="container">
+          <h2>Active Incidents</h2>
+          <div id="cards" class="cards" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section id="resources" class="section">
+        <div class="container resources">
+          <h2>Key Resources</h2>
+          <div class="resource-columns">
+            <div>
+              <h3>Agencies</h3>
+              <ul>
+                <li><a target="_blank" rel="noopener" href="https://ndrf.gov.in/">NDRF — National Disaster Response Force</a></li>
+                <li><a target="_blank" rel="noopener" href="https://ndma.gov.in/">NDMA — National Disaster Management Authority</a></li>
+                <li><a target="_blank" rel="noopener" href="https://mausam.imd.gov.in/">IMD — India Meteorological Department</a></li>
+                <li><a target="_blank" rel="noopener" href="https://nidm.gov.in/">NIDM — National Institute of Disaster Management</a></li>
+              </ul>
+            </div>
+            <div>
+              <h3>Helplines</h3>
+              <ul>
+                <li>State Disaster Helpline: <a href="tel:1070">1070</a></li>
+                <li>National Emergency: <a href="tel:112">112</a></li>
+                <li>Ambulance: <a href="tel:108">108</a></li>
+                <li>Fire: <a href="tel:101">101</a></li>
+              </ul>
+            </div>
+            <div id="prepare" class="tips">
+              <h3>Preparedness Tips</h3>
+              <ul>
+                <li>Keep an emergency kit: water, food, torch, power bank, whistle.</li>
+                <li>Save local helplines and family contacts on your phone.</li>
+                <li>Follow official advisories; avoid rumours and unverified forwards.</li>
+                <li>Know your evacuation routes and nearest shelters.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>© <span id="year"></span> ReliefConnect</span>
+        <span class="muted">Information aggregated from public sources. Verify before acting.</span>
+      </div>
+    </footer>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
